@@ -55,7 +55,11 @@ network:
   version: 2
 ```
 
-The key was adding that dhcp4 line so that the server would request an IP from the network. 
+The key was adding that dhcp4 line so that the server would request an IP from the dhcp server. 
 
+Next we save our changes with the netplan apply command then check the results with ip a.
+
+```bash
 sudo netplan apply
 ip a
+```
