@@ -10,7 +10,7 @@
 
 <b>Graphics:</b> Intel HD Graphics 4000 integrated graphics
 
-</b>Ports:</b> 2x USB 3.0, Thunderbolt, FireWire 800, Ethernet (RJ-45), SDXC card slot, and headphone jack
+<b>Ports:</b> 2x USB 3.0, Thunderbolt, FireWire 800, Ethernet (RJ-45), SDXC card slot, and headphone jack
 
 <h2>Network Equipment</h2>
 
@@ -63,3 +63,60 @@ Next we save our changes with the netplan apply command then check the results w
 sudo netplan apply
 ip a
 ```
+
+<img width="1197" height="327" alt="image" src="https://github.com/user-attachments/assets/4a6078f2-f5c8-46c6-9d88-a3ece1a482da" />
+
+Now that I had connection to the internet I downloaded the net-tools package.
+
+<h2>DHCP Reservation</h2>
+Now that my server had gotten an IP address from the router I could reach the internet but it was like any other device on the network with an IP that would be rotated. That's a complete no go for our server. We want it to stay put so that everything we configure isn't confused when the server isn't at the address it's supposed to be.
+
+So to do that we go into the Google WiFi app and make a DHCP Reservation. It's very easy. We simply go to Advanced networking > DHCP IP reservations > find the MAC address of the server > enter the 192.168.86.x address we want. We'll set it to the IP address the server already has because why complicate it?
+
+<img width="566" height="165" alt="image" src="https://github.com/user-attachments/assets/08290545-a1dc-40d7-b8a7-9c3065b40691" />
+
+<h2>Reprogramming Lid Shutoff</h2>
+
+It's cool that our IP is steady now but that means nothing if the server is off because we closed the lid of the laptop. Servers serve 24/7! To fix this we will change the systemd config. Specifically the logind.conf.d and we'll make a new file called lid.conf . 
+
+```bash
+sudo mkdir -p /etc/systemd/logind.conf.d
+sudo nano /etc/systemd/logind.conf.d/lid.conf
+```
+
+That second command made the file which we edit with nano.  Once we enter nano we will enter this...
+
+```
+[Login]
+HandleLidSwitch=ignore
+HandleLidSwitchExternalPower=ignore
+HandleLidSwitchDocked=ignore
+```
+
+Then we apply it. 
+
+```
+sudo systemctl restart systemd-logind
+```
+
+<h2>Cooling</h2>
+
+One potentially critical issue with this Mac is that it get's very hot. After consulting Claude about this it told me there were some packages I could install since Linux doesn't always spin up the fans properly. 
+
+The first was lm-sensors. This doesn't change fan behavior but gives us the ability to check the temperature.
+
+```
+sudo apt install lm-sensors
+```
+
+The next was mbpfan thermald which will change fan behavior.
+
+```
+sudo apt install mbpfan thermald
+sudo systemctl enable --now mbpfan thermald
+```
+
+Now we can do the >sensors command to get the temp of the internals and the fans should be more active.
+
+
+<img width="697" height="200" alt="image" src="https://github.com/user-attachments/assets/80d9fa14-fbf3-4a35-a2a3-8097af8fa006" />
