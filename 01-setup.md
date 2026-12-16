@@ -1,3 +1,7 @@
+<h1>Goal</h1>
+
+<b>Get my MacBook Pro running Ubuntu Server OS and operating like a server.</b> 
+
 <h1>Hardware</h1>
 
 <h2>MacBookPro9,1 (Mid 2012)</h2>
@@ -34,7 +38,7 @@ I flashed my USB stick with Ubuntu Server on my main PC and then plugged it into
 
 <h2>Getting Internet Connection</h2>
 
-Going back to me skipping the network setup portion...it kinda backfired once I eventually plugged into one of our Google WiFi pucks and didn't get an IP address. The issue was that there was no DHCP config. 
+Going back to me skipping the network setup portion...it kinda backfired once I eventually plugged into one of our Google WiFi pucks and didn't get an IP address when I checked with >ip a. The issue was that there was no DHCP config. 
 
 I had to alter the netplan yaml file and did that with nano. 
 
@@ -120,3 +124,11 @@ Now we can do the >sensors command to get the temp of the internals and the fans
 
 
 <img width="697" height="200" alt="image" src="https://github.com/user-attachments/assets/80d9fa14-fbf3-4a35-a2a3-8097af8fa006" />
+
+<h1>Lessons Learned</h1>
+
+- Have the server joined to the network during OS initial setup so that it's network interface can be configured during that process for a seamless start. 
+
+- Use ">ip a" when you can't use ifconfig/net-tools because it's depreciated.
+
+- /etc/netplan/*.yaml can be altered to change network settings
