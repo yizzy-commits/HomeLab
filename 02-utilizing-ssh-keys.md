@@ -2,7 +2,7 @@
 
 <h2>Goal</h2>
 
-<b>Making ssh keys for my main Windows PC and Ubuntu Server then disabling password login for SSH. Therefore only my physical device can SSH into the server.</b>
+<b>Making ssh keys for my main Windows PC and sharing the public key with the Ubuntu Server then disabling password login for SSH. Therefore only those with the key (in this case literally just my PC) can SSH into the server.</b>
 
 <h2>Key Generation on Main Windows PC (Powershell)</h2>
 
