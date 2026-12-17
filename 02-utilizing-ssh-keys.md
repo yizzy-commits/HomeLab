@@ -58,7 +58,7 @@ We also check /etc/ssh/sshd_config.d/50-cloud-init.conf and change it to no.
 
 <img width="1032" height="42" alt="image" src="https://github.com/user-attachments/assets/46441b74-d978-457e-87be-bec85cd2c6da" />
 
-Then we restart ssh
+Then we restart ssh.
 
 ```
 sudo systemctl restart ssh
@@ -70,9 +70,9 @@ Now let's run a command with a grep pipe to check if the server's settings are w
 sudo sshd -T | grep -Ei 'passwordauthentication|kbdinteractiveauthentication|pubkeyauthentication'
 ```
 
-Our output is perfect!
-
 <img width="1400" height="85" alt="image" src="https://github.com/user-attachments/assets/a530f22a-17fa-454f-bb6d-8e24b0a09bc7" />
+
+Our output is perfect!
 
 We will give ssh a try while forcing it to try a password using the "-o PubkeyAuthentication=no" option.
 
