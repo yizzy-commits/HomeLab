@@ -5,7 +5,7 @@ Hardware: MacBook Pro 9,1
 
 OS: Ubuntu Server
 
-Network Topology: Spectrum Modem → Google primary puck (NAT) (172.118.x.x → 192.168.86.0/24) → Bridged puck → Server 192.168.86.40
+Network Topology: Spectrum Modem → Google primary puck (NAT) (172.118.x.x → 192.168.86.0/24) → Bridged puck → Server
 
 <h2>To-Do</h2>
 
