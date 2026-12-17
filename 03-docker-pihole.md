@@ -36,3 +36,28 @@ The resolv.conf symlink matters because it normally points at the stub listener 
 <b>Why this approach:</b> Pi-hole's own documentation recommends it. Drop-in files in resolved.conf.d/ are the supported way to override systemd-resolved settings and survive package updates. It's also reversible: delete the file, restore the symlink and restart the service.
 
 <b>Alternative I considered:</b> binding the container to the server's LAN IP only (192.168.86.40:53:53), which avoids touching the OS but ties the compose file to a fixed address.
+
+
+Now we can test if docker containers can still resolve hosts with this command:
+
+
+```bash
+sudo docker run --rm busybox nslookup google.com
+```
+
+--rm deletes the container when it exits, so it leaves nothing behind.
+
+<img width="805" height="272" alt="image" src="https://github.com/user-attachments/assets/c94049bd-b83b-4329-8fc1-fe5c3d060e33" />
+
+Great!
+
+And we can test that our host OS can resolve hosts with nslookup: 
+
+```bash
+nslookup google.com
+```
+
+<img width="451" height="435" alt="image" src="https://github.com/user-attachments/assets/9bd2a486-474a-429f-93a1-dd87b702f130" />
+
+
+Great!
