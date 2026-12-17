@@ -13,8 +13,8 @@ Network Topology: Spectrum Modem → Google primary puck (NAT) (172.118.x.x → 
 
 - check the IP of the bridged puck the mac is connected to
 
-- make ssh keys and disable ssh password login
-
 - get tailscale running
 
-- utilize docker...figure out what you wanna do exaclty (pihole?)
+- web server for family 
+
+- Use a reverse proxy later. Tools like Caddy, Nginx Proxy Manager or Traefik own ports 80 and 443 and route requests by hostname, so pihole.home and blog.home can both be served on the standard port. It's more to learn, but it's how many homelabs end up.
