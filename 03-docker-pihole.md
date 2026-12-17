@@ -61,3 +61,52 @@ nslookup google.com
 
 
 Great!
+
+<h2>Create and start Pi-hole</h2>
+
+We are going to first create a directory for pihole and enter it.
+
+```bash
+mkdir ~/pihole && cd ~/pihole
+```
+
+Next we create a compose yaml file in the right inside the directory
+
+```bash
+nano compose.yaml
+```
+
+Once in nano we copy and paste the PiHole docker compose quick start example with changes to fit our setup. 
+
+https://github.com/pi-hole/docker-pi-hole/#running-pi-hole-docker
+
+```yaml
+services:
+  pihole:
+    image: pihole/pihole:latest   # the blueprint to download
+    container_name: pihole
+    ports:                        # "server port:container port"
+      - "53:53/tcp"               # DNS, larger replies
+      - "53:53/udp"               # DNS, most queries
+      - "80:80/tcp"               # web dashboard
+    environment:                  # settings passed into the container
+      TZ: "America/Los_Angeles"   # correct times in logs
+      FTLCONF_webserver_api_password: "change-me"
+      FTLCONF_dns_listeningMode: "all"   # accept queries arriving via Docker's network
+    volumes:
+      - ./etc-pihole:/etc/pihole  # keeps your data outside the container
+    restart: unless-stopped       # comes back after reboots or crashes
+```
+
+Next we tell docker to use the compose file to setup the container along with a test to see if it's up. 
+
+```
+sudo docker compose up -d
+sudo docker compose ps
+```
+
+up creates and starts what the file describes, -d runs it in the background, and ps confirms it's running
+
+<img width="1250" height="597" alt="image" src="https://github.com/user-attachments/assets/c5b4c056-fc40-4a24-9605-b73e2e91cbff" />
+
+
