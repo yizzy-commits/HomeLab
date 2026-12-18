@@ -1,8 +1,8 @@
-# Starting Docker & PiHole
+# Starting Docker & Pi-hole
 
 <h2>Installing Docker</h2>
 
-We are going to be using docker to hold our PiHole containter. So we will install docker and docker compose with the below commands.
+We are going to be using docker to hold our Pi-hole containter. So we will install docker and docker compose with the below commands.
 
 ```
 sudo apt install docker.io docker-compose-v2
@@ -109,4 +109,13 @@ up creates and starts what the file describes, -d runs it in the background, and
 
 <img width="1250" height="597" alt="image" src="https://github.com/user-attachments/assets/c5b4c056-fc40-4a24-9605-b73e2e91cbff" />
 
+Now Pi-hole is running a web interface that we can access through any device on our private network by typing the server's IP Address in the browser. Then we are presented with a login screen.
+
+<img width="667" height="872" alt="image" src="https://github.com/user-attachments/assets/dd772ef5-418c-4560-a569-1da11447a5fd" />
+
+<img width="1257" height="402" alt="image" src="https://github.com/user-attachments/assets/38ea83f9-40c4-43d4-a573-4bf2493617f3" />
+
+Before making DNS for the entire home network run through the server I want to test it on my own device. So I edit my main PC's DNS to be the server. Then I can make the necessary changes to run it network wide. 
+
+<img width="485" height="557" alt="image" src="https://github.com/user-attachments/assets/9e2f40f6-a3aa-4918-94e9-ff15c297531b" />
 
