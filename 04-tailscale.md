@@ -31,4 +31,24 @@ sudo tailscale up
 
 I made the mistake of not creating a Tailscale account before this as the server is trying to join a tailnet, not make one. This goes back to how we need to switch our thinking from being server-central to app-central. Unlike our Pi-hole project before we aren't setting up the server as the central piece. Our server is simply a peer in Tailscale which we can talk to.
 
-<h2></h2>
+When we go to the link we will be prompted to sign in. Once we sign in the device will be joined to the tailnet. 
+
+<img width="1972" height="737" alt="image" src="https://github.com/user-attachments/assets/b32b4a1f-6b29-47ff-afab-9ad0c2246c4f" />
+
+
+<h2>Opting out of MagicDNS</h2>
+
+Tailscale uses what they call, "MagicDNS", which essentially becomes the DNS server that all your nodes look to for easy name access.  It lets you to use a machine’s name instead of its IP address. 
+
+Setting up Tailscale altered the override file we made in the Pi-hole project
+
+<img width="807" height="181" alt="image" src="https://github.com/user-attachments/assets/cdd27a52-a3bf-453c-a459-abe705b2aecd" />
+
+This isn't a total disaster since we can still resolve hosts it's just that our DNS is going through Tailscale now which we don't really want or need. It's more useful on the devices you connect from and the server doesn't fall in that category.
+
+So we do this command to turn it off:
+
+```
+sudo tailscale set --accept-dns=false
+```
+
