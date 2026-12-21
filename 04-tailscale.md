@@ -52,3 +52,22 @@ So we do this command to turn it off:
 sudo tailscale set --accept-dns=false
 ```
 
+Now we check the /etc/resolv.conf file which was changed
+
+```
+ls -l /etc/resolv.conf
+```
+
+<img width="1101" height="47" alt="image" src="https://github.com/user-attachments/assets/86b61679-34eb-47f7-98a7-d4ef968dfa4f" />
+
+We see it comes back as "/etc/resolv.conf -> /run/systemd/resolve/resolv.conf" so our Tailscale command worked. We have our symlink back. 
+
+<img width="955" height="437" alt="image" src="https://github.com/user-attachments/assets/3908211e-4eaa-49ac-b60e-295071925cee" />
+
+Our DNS is simply pointing to our router again. Tailscale DNS is out of the mix and we're back the Pi-hole project setup. 
+
+<h2>Test from outside the LAN</h2>
+
+Now with Tailscale downloaded on my phone and configured as a VPN I can visit the Tailscale IP of the server. This means I can enter the Pi-hole web interface from outside the local network!
+
+<img width="482" height="937" alt="image" src="https://github.com/user-attachments/assets/19fa647c-22a2-4884-9e06-8ea56d62c4d2" />
