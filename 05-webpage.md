@@ -122,7 +122,7 @@ remote add origin saves the repo's address under the nickname origin. push uploa
 
 <img width="822" height="392" alt="image" src="https://github.com/user-attachments/assets/1fb34627-5694-4ae9-93c3-9ef26fbb5cb4" />
 
-<h2>Pulling code from Server</h2>
+<h3>Pulling code from Server</h3>
 
 First, we ssh into our server as we are used to. 
 
@@ -154,3 +154,48 @@ ls ~/website
 <img width="387" height="47" alt="image" src="https://github.com/user-attachments/assets/34e667e9-7c38-4ea6-b034-9f7c7b0d5044" />
 
 As shown in the screenshot we have our python code and requiremnets text!
+
+<h3>Deploying code</h3>
+
+With our code now on the server we will begin the process of hosting it. 
+
+First we download the python3 virtual enviornment:
+
+```
+sudo apt install python3-venv
+```
+
+Then we move into the website directory and set up the virtual environment:
+
+```
+cd ~/website
+python3 -m venv .venv
+```
+
+Now we install the requirements and Gunicorn. Gunicorn is a lightweight, production-ready Python HTTP server—primarily a WSGI server that also supports ASGI—used to run Python web applications.
+
+```
+.venv/bin/python -m pip install -r requirements.txt gunicorn
+```
+
+<img width="1242" height="47" alt="image" src="https://github.com/user-attachments/assets/1c298142-3fd7-4df3-a6d9-af573370f3fc" />
+
+Now we use Gunicorn to start the app:
+
+```
+.venv/bin/gunicorn --bind 127.0.0.1:8000 app:app
+```
+
+app:app means "in app.py, use the object named app". 127.0.0.1 keeps it reachable only from the server itself.
+
+<img width="1171" height="132" alt="image" src="https://github.com/user-attachments/assets/b23e7017-4d7b-45b5-a88b-19f42ef0c658" />
+
+When we test it by running: 
+
+```
+curl http://127.0.0.1:8000
+```
+
+<img width="545" height="42" alt="image" src="https://github.com/user-attachments/assets/65db983f-d8d7-4af1-af67-703b1e0f0744" />
+
+We get a response!
