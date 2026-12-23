@@ -55,3 +55,59 @@ def home():
 ```
 
 In order: get Flask, create your app, and when someone visits the home page (/), send back that text. The indented line matters, since Python uses indentation to know what belongs inside home
+
+We make sure to save the python file and the run it in the terminal:
+
+```
+.venv\Scripts\python -m flask --app app run --debug
+```
+
+<img width="885" height="1335" alt="image" src="https://github.com/user-attachments/assets/ed1f0524-3f6c-4589-8500-2a851710fc24" />
+
+So that was our debug server running our code
+
+<h2>Save snapshot to git</h2>
+
+In VS Code, create a file named .gitignore separate from the gitignore inside the .venv folder containing:
+
+```
+.venv/
+__pycache__/
+```
+
+It tells Git what not to save: your toolbox and Python's temporary files.
+
+<img width="302" height="311" alt="image" src="https://github.com/user-attachments/assets/d68d5522-4fcf-4948-b804-d91fc85663ab" />
+
+(We get to requirements.txt next...)
+
+Then click + in the terminal panel for a second terminal, and run:
+
+
+```
+.venv\Scripts\python -m pip freeze > requirements.txt
+git init -b main
+git add .
+git status
+```
+
+1. Writes your package list, so the server can rebuild the toolbox.
+2. Starts tracking this folder, on a branch named main.
+3. Picks everything (except ignored files) for the next snapshot.
+4. Shows what got picked. It changes nothing.
+
+<img width="436" height="117" alt="image" src="https://github.com/user-attachments/assets/ba1da5fa-e93b-4b9b-bb4a-e7ba24a87e08" />
+
+Now the snapshot:
+
+```
+git commit -m "First Flask app"
+git log --oneline
+```
+
+commit saves everything added as one snapshot, and -m attaches a note saying what it was. git log --oneline lists snapshots, one per line. We see one, with a short code in front of it which is our first save point.
+
+<img width="372" height="42" alt="image" src="https://github.com/user-attachments/assets/c6a4c869-da7c-42da-8f68-90a8f18dcbe7" />
+
+Next we'll send it to GitHub:
+
