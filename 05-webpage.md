@@ -117,9 +117,40 @@ Next we'll send it to GitHub:
 git remote add origin https://github.com/YOUR-USERNAME/website.git
 git push -u origin main
 ```
+
 remote add origin saves the repo's address under the nickname origin. push uploads the main branch there. -u remembers the pairing, so next time we can type just git push.
 
 <img width="822" height="392" alt="image" src="https://github.com/user-attachments/assets/1fb34627-5694-4ae9-93c3-9ef26fbb5cb4" />
 
 <h2>Pulling code from Server</h2>
 
+First, we ssh into our server as we are used to. 
+
+Then on the server:
+
+```
+git --version
+ssh-keygen -t ed25519 -C "homelab-server"
+cat ~/.ssh/id_ed25519.pub
+```
+
+1. Checks Git is installed. If it isn't: sudo apt install git.
+
+2. Makes a key pair for the server. Set the location and passphrase
+
+3. Prints the public key
+
+On GitHub we open the private website repo, then Settings > Deploy keys > Add deploy key. Paste the public key and leave "Allow write access" unchecked.
+
+A deploy key opens only this one repo, and read-only means the server can download but never change your code.
+
+Back on the server since we can now pull from the private repo with the key pair:
+
+```
+git clone git@github.com:yizzy-commits/website.git ~/website
+ls ~/website
+```
+
+<img width="387" height="47" alt="image" src="https://github.com/user-attachments/assets/34e667e9-7c38-4ea6-b034-9f7c7b0d5044" />
+
+As shown in the screenshot we have our python code and requiremnets text!
