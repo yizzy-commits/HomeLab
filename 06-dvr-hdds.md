@@ -89,3 +89,5 @@ smartctl -c -d sat /dev/pd2
 When it is finished we want to see under Status - "Completed without error"
 
 <img width="902" height="140" alt="image" src="https://github.com/user-attachments/assets/b3128044-86e5-444a-8be5-bbf7eec71b09" />
+
+
