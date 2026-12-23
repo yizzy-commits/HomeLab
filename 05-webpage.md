@@ -109,5 +109,16 @@ commit saves everything added as one snapshot, and -m attaches a note saying wha
 
 <img width="372" height="42" alt="image" src="https://github.com/user-attachments/assets/c6a4c869-da7c-42da-8f68-90a8f18dcbe7" />
 
+On github.com, click + (top right) > New repository. Name it website, pick Private, and don't add a README, .gitignore or license. You want it empty, so its history doesn't clash with yours.
+
 Next we'll send it to GitHub:
 
+```
+git remote add origin https://github.com/YOUR-USERNAME/website.git
+git push -u origin main
+```
+remote add origin saves the repo's address under the nickname origin. push uploads the main branch there. -u remembers the pairing, so next time we can type just git push.
+
+<img width="822" height="392" alt="image" src="https://github.com/user-attachments/assets/1fb34627-5694-4ae9-93c3-9ef26fbb5cb4" />
+
+<h2>Pulling code from Server</h2>
