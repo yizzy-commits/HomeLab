@@ -4,7 +4,7 @@
 
 <b>
 
-1. Create my own Flask app with SQLite using Python
+1. Create and host my own Flask app with SQLite using Python
 
 - Main PC (write code) → GitHub (stores it) → Server (downloads and runs it)
 
@@ -122,3 +122,4 @@ remote add origin saves the repo's address under the nickname origin. push uploa
 <img width="822" height="392" alt="image" src="https://github.com/user-attachments/assets/1fb34627-5694-4ae9-93c3-9ef26fbb5cb4" />
 
 <h2>Pulling code from Server</h2>
+
