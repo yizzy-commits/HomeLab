@@ -199,3 +199,45 @@ curl http://127.0.0.1:8000
 <img width="545" height="42" alt="image" src="https://github.com/user-attachments/assets/65db983f-d8d7-4af1-af67-703b1e0f0744" />
 
 We get a response!
+
+<h3>Systemd to Gunicorn</h3>h3>
+
+We know that our server can run the website but we want it to run in the background constantly and not take up a terminal. So we are going to make a system daemon file and give it instructions on handling Gunicorn. 
+
+
+```
+sudo nano /etc/systemd/system/website.service
+```
+
+In nano we enter:
+
+```
+[Unit]
+Description=My Flask website
+After=network.target
+
+[Service]
+User=don
+WorkingDirectory=/home/don/website
+ExecStart=/home/don/website/.venv/bin/gunicorn --bind 127.0.0.1:8000 app:app
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+
+- [Unit] describes it and says to start after basic networking is set up.
+- User=don runs it as you, not root, so a bug in your app can do less damage.
+- WorkingDirectory and ExecStart say where to go and what to run.
+- Restart=on-failure brings it back if it crashes.
+- WantedBy is what lets it start at boot.
+
+Save with Ctrl+O, Enter, then exit with Ctrl+X. Now we get the daemon running:
+
+```
+sudo systemctl daemon-reload
+sudo systemctl enable --now website
+systemctl status website
+```
+
+<img width="1256" height="422" alt="image" src="https://github.com/user-attachments/assets/c4b445e6-c274-4921-8c6c-f1c6ae21643b" />
