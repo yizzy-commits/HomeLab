@@ -241,3 +241,71 @@ systemctl status website
 ```
 
 <img width="1256" height="422" alt="image" src="https://github.com/user-attachments/assets/c4b445e6-c274-4921-8c6c-f1c6ae21643b" />
+
+<h2>Reverse Proxy</h2>
+
+<h3>Taking Pi-hole off port 80</h3>
+
+We need to edit the Pi-hole compose file and we'll make a backup before we edit:
+
+```
+cd ~/pihole
+cp compose.yaml compose.yaml.bak
+nano compose.yaml
+```
+
+Once inside the yaml file we change 80:80 to be 8080:80. The left number is the port on the server, and the right is the port inside the container.
+
+<img width="220" height="90" alt="image" src="https://github.com/user-attachments/assets/2d7aa80c-6b83-40e1-bcbd-42782e78b989" />
+
+<h3>Caddy</h3>
+
+We install Caddy with Ubuntu's own package:
+
+```
+sudo apt update && sudo apt install caddy
+```
+
+Enter the Caddy config:
+
+```
+sudo nano /etc/caddy/Caddyfile
+```
+
+Replace everything in the file with:
+
+```
+http://liams.home.arpa {
+    reverse_proxy 127.0.0.1:8000
+}
+```
+
+When a request asks for liams.home.arpa, it'll pass it to Gunicorn on port 8000.
+
+We confirm and test the Caddy configuration:
+
+```
+caddy validate --config /etc/caddy/Caddyfile
+sudo systemctl reload caddy
+curl -H "Host: liams.home.arpa" http://127.0.0.1
+```
+
+1. Checks the file for mistakes before you use it.
+2. Applies the new config without fully restarting Caddy.
+3. Tests it before DNS exists. -H tells Caddy "I'm asking for this name" while connecting to the server itself.
+
+<img width="1246" height="300" alt="image" src="https://github.com/user-attachments/assets/52346aac-3244-4a1d-9165-a3b89a2a3abe" />
+
+<h3>DNS record in Pi-hole</h3>
+
+Why do we need Pi-hole again? Well remember that we are getting DNS resolution through Pi-hole so we can utilize this control to link a name to an IP. liams.home.arpa doesn't exist on the internet, so outside DNS wouldn't know where to send you if you entered that name. But our Pi-hole can act as the guide to our server's IP. THEN Caddy takes over once the connection reaches the server to direct the request to the correct port based on the name in the file we just made. If this is confusing you're not alone! But think about Pi-hole as sending you to an apartment building and then Caddy sends you to the specific apartment. 
+
+Now let's make the record in Pi-hole by going to Settings then to Local DNS Records.
+
+<img width="932" height="580" alt="image" src="https://github.com/user-attachments/assets/63a9a6bc-6a30-441e-93ba-c8f76f5c2f9e" />
+
+I enter the URL and moment of truth...
+
+<img width="1277" height="211" alt="image" src="https://github.com/user-attachments/assets/fbd8a3ac-d220-4312-8f7b-060633807909" />
+
+
